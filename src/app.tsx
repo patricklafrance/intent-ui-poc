@@ -1,12 +1,22 @@
+import { useState } from "react"
+import { AppLayout } from "@/components/app-layout"
+import { OverviewPage } from "@/pages/overview"
+import { TenantInfoPage } from "@/pages/tenant-info"
+import { InsightsPage } from "@/pages/insights"
+
+const pages: Record<string, React.ComponentType> = {
+  overview: OverviewPage,
+  "tenant-info": TenantInfoPage,
+  insights: InsightsPage,
+}
+
 export function App() {
+  const [currentPage, setCurrentPage] = useState("overview")
+  const PageComponent = pages[currentPage] ?? OverviewPage
+
   return (
-    <div className="flex min-h-svh items-center justify-center bg-bg text-fg">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Hello World</h1>
-        <p className="mt-2 text-muted-fg">
-          Intent UI template is ready. Start building.
-        </p>
-      </div>
-    </div>
+    <AppLayout currentPage={currentPage} onNavigate={setCurrentPage}>
+      <PageComponent />
+    </AppLayout>
   )
 }
