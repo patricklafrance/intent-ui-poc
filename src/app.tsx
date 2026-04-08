@@ -1,12 +1,22 @@
+import { AppSidebar } from "@/components/app-sidebar"
+import { ChartAreaInteractive } from "@/components/chart-area-interactive"
+import { DataTable } from "@/components/data-table"
+import { SectionCards } from "@/components/section-cards"
+import { SiteHeader } from "@/components/site-header"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
+
 export function App() {
   return (
-    <div className="flex min-h-svh items-center justify-center bg-bg text-fg">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Hello World</h1>
-        <p className="mt-2 text-muted-fg">
-          Intent UI template is ready. Start building.
-        </p>
-      </div>
-    </div>
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <SiteHeader />
+        <div className="@container/main flex flex-1 flex-col gap-4 p-4 md:p-6">
+          <SectionCards />
+          <ChartAreaInteractive />
+          <DataTable />
+        </div>
+      </SidebarInset>
+    </SidebarProvider>
   )
 }
